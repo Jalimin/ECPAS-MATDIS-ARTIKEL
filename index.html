@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seberapa Mirip Seleramu dengan Temanmu? Jawabannya Ada di Himpunan</title>
+<meta name="description" content="Menghitung kemiripan selera dengan himpunan dan indeks Jaccard. Proyek ECPAS Matematika Diskrit UPN Veteran Yogyakarta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8fa;--ink:#16222e;--mute:#5a6876;--line:#d5dde5;--a:#0f766e;--a-soft:#d6ece9;--b:#1e3a5f;--hl:#fff1b8;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 "Source Serif 4",Georgia,serif}
+main{max-width:42rem;margin:0 auto;padding:3rem 1.25rem 4rem}
+h1,h2,h3{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;line-height:1.2;margin:0}
+h1{font-size:clamp(1.9rem,5vw,2.7rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:1.6rem;margin:3rem 0 .8rem;padding-top:1.4rem;border-top:2px solid var(--a)}
+h3{font-size:1.15rem;margin:1.8rem 0 .4rem;color:var(--b)}
+p{margin:0 0 1rem}
+a{color:var(--a)}
+mark{background:var(--hl);padding:0 .2em}
+.meta{margin:1.2rem 0;padding:.9rem 1.1rem;border-left:4px solid var(--a);background:var(--a-soft);font-size:.95rem;line-height:1.6}
+.meta p{margin:0 0 .4rem}.meta p:last-child{margin:0}
+.formula{margin:1.2rem 0;padding:.8rem 1rem;background:#fff;border:1px solid var(--line);border-radius:6px;text-align:center;font-size:1.1rem;font-weight:600;overflow-x:auto}
+.set{font-size:1.05rem;padding-left:1rem;border-left:3px solid var(--line);margin:1rem 0}
+.tw{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left}
+th{background:var(--a-soft);font-family:"Bricolage Grotesque",system-ui,sans-serif}
+figure{margin:1.6rem 0}
+figure svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:6px}
+figcaption{font-size:.9rem;color:var(--mute);margin-top:.4rem}
+code{font-size:.9em;background:#e9eef3;padding:.1em .35em;border-radius:3px}
+ul{padding-left:1.3rem;margin:0 0 1rem}
+.refs p{padding-left:1.5rem;text-indent:-1.5rem;font-size:.95rem}
+footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--line);font-size:.95rem;color:var(--mute)}
+@media(max-width:480px){body{font-size:17px}}
+</style>
+</head>
+<body>
+<main>
+<article>
+<header>
+<h1>Seberapa Mirip Seleramu dengan Temanmu? Jawabannya Ada di Himpunan</h1>
+<div class="meta">
+<p><strong>Erizal Rahmad Pramudhita |</strong> <strong>124230086 |:</strong>  <strong>Matdis SI-E</strong></p>
+<p><em>Artikel ini merupakan bagian dari proyek ECPAS Mata Kuliah Matematika Diskrit, Universitas Pembangunan Nasional "Veteran" Yogyakarta (<a href="https://upnyk.ac.id">upnyk.ac.id</a>).</em></p>
+</div>
+</header>
+
+<p>Pernahkah kamu merekomendasikan lagu favorit kepada temanmu, lalu ia menjawab, "Sepertinya selera kita berbeda jauh"? Atau sebaliknya, kamu terkejut karena playlist kalian ternyata hampir sama?</p>
+<p>Penilaian seperti ini biasanya datang dari perasaan. Kita merasa cocok atau berbeda dengan seseorang, tetapi hampir tidak pernah menghitungnya. Itu wajar, sebab selera musik terasa terlalu personal untuk diukur.</p>
+<p>Sekarang bayangkan kamu dan temanmu sama-sama menulis lima lagu favorit. Sebagian lagu mungkin ada di kedua daftar, sebagian lagi hanya ada di salah satunya. Dari sini muncul pertanyaan menarik: bisakah banyaknya lagu yang sama dijadikan ukuran kemiripan selera?</p>
+<p>Untuk menjawabnya, kita butuh cara yang lebih rapi daripada menebak-nebak. Daftar lagu favoritmu dan daftar lagu favorit temanmu sebenarnya adalah dua hal yang bisa dibandingkan: mana yang sama, mana yang berbeda, dan berapa jumlah seluruhnya. Dalam Matematika Diskrit, kumpulan seperti ini disebut <strong>himpunan</strong>.</p>
+<p>Kedengarannya teknis, padahal ide dasarnya dekat sekali dengan keseharian kita. Mari kita mulai dari pengertiannya, lalu gunakan untuk menghitung kemiripan selera kamu dan temanmu.</p>
+
+<h2>Apa Itu Himpunan?</h2>
+<p>Himpunan adalah kumpulan objek dengan batasan yang jelas. Karena itu, kita selalu bisa memastikan apakah suatu objek termasuk di dalamnya atau tidak . Objek-objek penyusunnya disebut <strong>anggota</strong> atau <strong>elemen</strong>.</p>
+<p>Daftar lima lagu favoritmu adalah contoh yang pas. Sebuah lagu hanya punya dua kemungkinan: ada di daftar itu atau tidak. Supaya ringkas, tiap lagu diberi kode huruf, lalu himpunannya ditulis di dalam kurung kurawal:</p>
+<p class="set"><strong>A = {a, b, c, d, e}</strong></p>
+<p>Untuk menyatakan bahwa lagu <em>a</em> adalah anggota himpunan A, kita menulis <strong>a ∈ A</strong>. Kalau lagu <em>f</em> tidak ada di dalamnya, kita menulis <strong>f ∉ A</strong>.</p>
+<p>Ada dua sifat himpunan yang perlu diingat. Pertama, <strong>urutan tidak memengaruhi apa pun</strong>: {a, b, c} dan {c, a, b} adalah himpunan yang sama, seperti playlist yang tetap sama meski urutan putarnya diacak. Kedua, <strong>anggota yang sama tidak dihitung dua kali</strong>. Lagu yang tertulis dua kali tetap dianggap satu anggota.</p>
+<p>Terakhir, kita perlu cara untuk menyatakan banyaknya anggota. Jumlah anggota himpunan A ditulis <strong>|A|</strong> dan disebut <strong>kardinalitas</strong>. Pada contoh tadi, |A| = 5. Simbol kecil ini akan sangat berguna saat kita mulai menghitung kemiripan selera.</p>
+
+<h2>Tiga Cara Membandingkan Dua Himpunan</h2>
+<p>Definisi operasi berikut mengacu pada Munir dan Rosen (2019). Misalkan kamu punya playlist A, dan temanmu punya playlist B.</p>
+<p class="set"><strong>A = {a, b, c, d, e}</strong><br><strong>B = {c, d, f, g, h}</strong></p>
+
+<h3>1. Irisan: lagu mana yang sama?</h3>
+<p>Irisan adalah himpunan anggota yang berada di kedua himpunan sekaligus, ditulis <strong>A ∩ B</strong>. Lagu yang ada di playlistmu dan playlist temanmu hanya <em>c</em> dan <em>d</em>, jadi <strong>A ∩ B = {c, d}</strong>, dengan |A ∩ B| = 2.</p>
+
+<h3>2. Gabungan: berapa lagu seluruhnya?</h3>
+<p>Gabungan adalah himpunan semua anggota yang ada di salah satu himpunan atau di keduanya, ditulis <strong>A ∪ B</strong>. Di sini sifat tadi berlaku: lagu <em>c</em> dan <em>d</em> memang ada di dua playlist, tetapi di gabungan keduanya hanya ditulis sekali. Hasilnya <strong>A ∪ B = {a, b, c, d, e, f, g, h}</strong>, dengan |A ∪ B| = 8.</p>
+
+<h3>3. Selisih: lagu mana yang hanya dimiliki satu pihak?</h3>
+<p>Selisih A − B adalah himpunan anggota A yang tidak ada di B, yaitu lagu milikmu yang belum ada di playlist temanmu: <strong>A − B = {a, b, e}</strong>. Sebaliknya, lagu temanmu yang belum ada di playlistmu adalah <strong>B − A = {f, g, h}</strong>. Perhatikan bahwa hasilnya berbeda: pada selisih, urutan penulisan berpengaruh, berbeda dengan irisan dan gabungan.</p>
+
+<figure>
+<svg viewBox="0 0 760 236" role="img" aria-label="Diagram Venn irisan, gabungan, dan selisih dua himpunan playlist" font-family="Bricolage Grotesque,Segoe UI,sans-serif" font-size="13">
+<text x="24" y="30" font-size="15" font-weight="600" fill="#16222e">Daerah yang diarsir adalah hasil tiap operasi</text>
+<g fill="none" stroke="#7b8794" stroke-width="1.25">
+<circle cx="96" cy="128" r="54"/><circle cx="156" cy="128" r="54"/>
+<circle cx="350" cy="128" r="54" fill="#0f766e" fill-opacity=".3" stroke="none"/><circle cx="410" cy="128" r="54" fill="#0f766e" fill-opacity=".3" stroke="none"/><circle cx="350" cy="128" r="54"/><circle cx="410" cy="128" r="54"/>
+<circle cx="604" cy="128" r="54"/><circle cx="664" cy="128" r="54"/>
+</g>
+<path d="M126 83.1A54 54 0 0 1 126 172.9A54 54 0 0 1 126 83.1Z" fill="#0f766e" fill-opacity=".3"/>
+<path d="M634 83.1A54 54 0 1 0 634 172.9A54 54 0 0 1 634 83.1Z" fill="#0f766e" fill-opacity=".3"/>
+<g text-anchor="middle" fill="#16222e">
+<text x="126" y="66" font-weight="600">Irisan A ∩ B</text><text x="380" y="66" font-weight="600">Gabungan A ∪ B</text><text x="634" y="66" font-weight="600">Selisih A − B</text>
+<text x="72" y="133">A</text><text x="180" y="133">B</text><text x="326" y="133">A</text><text x="434" y="133">B</text><text x="580" y="133">A</text><text x="688" y="133">B</text>
+<g font-size="11.5" fill="#5a6876"><text x="126" y="212">{c, d}</text><text x="380" y="212">{a, b, c, d, e, f, g, h}</text><text x="634" y="212">{a, b, e}</text></g>
+</g>
+</svg>
+<figcaption>Gambar 1. Diagram Venn untuk irisan, gabungan, dan selisih playlist A dan B.</figcaption>
+</figure>
+
+<p>Dua angka dari contoh ini, yaitu jumlah lagu yang sama (2) dan jumlah seluruh lagu (8), menjadi bahan utama untuk menghitung kemiripan selera.</p>
+
+<h2>Rumus Jaccard: Mengubah Perasaan Menjadi Angka</h2>
+<p>Dari bagian sebelumnya, kita sudah punya dua angka kunci: <strong>2</strong> lagu yang sama, dari total <strong>8</strong> lagu yang muncul. Idenya sederhana. Makin besar porsi lagu yang sama dibandingkan seluruh lagu yang muncul, makin mirip selera dua orang.</p>
+<p>Gagasan ini dirumuskan oleh Paul Jaccard, ahli botani asal Swiss, pada 1901. Mulanya ia memakainya untuk membandingkan sebaran tumbuhan di dua wilayah pegunungan. Kini rumus itu dikenal sebagai <strong>indeks Jaccard</strong> dan banyak dipakai untuk mengukur kemiripan dua himpunan.</p>
+<div class="formula">J(A, B) = |A ∩ B| / |A ∪ B|</div>
+<p>Dalam bahasa sehari-hari: <em>jumlah lagu yang sama dibagi jumlah seluruh lagu yang muncul.</em></p>
+
+<h3>Menghitung kemiripanmu dengan Teman 1</h3>
+<p>Kita sudah punya |A ∩ B| = 2 dan |A ∪ B| = 8, sehingga <strong>J(A, B) = 2 / 8 = 0,25</strong>. Dalam persen, kemiripan selera musikmu dengan Teman 1 adalah <strong>25%</strong>.</p>
+
+<figure>
+<svg viewBox="0 0 760 284" role="img" aria-label="Kamu dan Teman 1 punya 2 lagu sama dari 8 lagu seluruhnya, kemiripan 25 persen" font-family="Bricolage Grotesque,Segoe UI,sans-serif" font-size="13">
+<text x="24" y="30" font-size="15" font-weight="600" fill="#16222e">2 lagu sama dari 8 lagu seluruhnya, kemiripan 25%</text>
+<path d="M380 83.9A80 80 0 0 1 380 216.1A80 80 0 0 1 380 83.9Z" fill="#0f766e" fill-opacity=".3"/>
+<circle cx="335" cy="150" r="80" fill="none" stroke="#7b8794" stroke-width="1.25"/><circle cx="425" cy="150" r="80" fill="none" stroke="#7b8794" stroke-width="1.25"/>
+<g text-anchor="middle" fill="#16222e">
+<text x="305" y="62" font-weight="600">A (playlistmu)</text><text x="455" y="62" font-weight="600">B (Teman 1)</text>
+<g font-size="22" font-weight="600"><text x="292" y="154">3</text><text x="380" y="154">2</text><text x="468" y="154">3</text></g>
+<g font-size="11.5" fill="#5a6876"><text x="292" y="176">a, b, e</text><text x="380" y="176">c, d</text><text x="468" y="176">f, g, h</text></g>
+<text x="380" y="266" font-size="14" font-weight="600">J(A, B) = |A ∩ B| / |A ∪ B| = 2 / 8 = 0,25</text>
+</g>
+</svg>
+<figcaption>Gambar 2. Pembagian lagu pada playlist A dan B: 3 hanya di A, 2 di keduanya, 3 hanya di B.</figcaption>
+</figure>
+
+<p>Nilai indeks Jaccard selalu berada di antara 0 (tidak ada lagu yang sama) dan 1 (isi kedua playlist persis sama). Makin dekat ke 1, makin mirip. Jadi, 25% berarti selera kalian cukup berbeda, tetapi masih punya dua lagu sebagai titik temu.</p>
+
+<h3>Tips: mengecek jumlah gabungan</h3>
+<p>Menuliskan semua anggota untuk menghitung |A ∪ B| bisa melelahkan kalau playlist-nya panjang. Ada cara yang lebih cepat:</p>
+<div class="formula">|A ∪ B| = |A| + |B| − |A ∩ B|</div>
+<p>Pada contoh kita: 5 + 5 − 2 = 8, sama dengan hitungan manual tadi. Lagu yang sama dikurangi satu kali karena sudah terhitung dua kali saat |A| dan |B| dijumlahkan.</p>
+
+<h2>Studi Kasus: Siapa yang Paling Mirip Denganmu?</h2>
+<p>Bayangkan kamu punya dua teman, Teman 1 dan Teman 2, dan masing-masing juga menuliskan lima lagu favorit. Kemiripanmu dengan Teman 1 sudah dihitung. Sekarang kita hitung untuk Teman 2, lalu bandingkan hasilnya.</p>
+<p class="set"><strong>A = {a, b, c, d, e}</strong> (kamu)<br><strong>B = {c, d, f, g, h}</strong> (Teman 1)<br><strong>C = {a, b, c, d, i}</strong> (Teman 2)</p>
+<h3>Kamu dan Teman 2</h3>
+<p>Langkah 1, cari irisan: A ∩ C = {a, b, c, d}, jadi |A ∩ C| = 4.<br>Langkah 2, hitung gabungan dengan rumus pintas: |A ∪ C| = 5 + 5 − 4 = 6.<br>Langkah 3, masukkan ke rumus Jaccard: <strong>J(A, C) = 4 / 6 ≈ 0,667</strong>, atau sekitar <strong>66,7%</strong>.</p>
+<div class="tw"><table>
+<tr><th>Pasangan</th><th>Lagu yang sama</th><th>Seluruh lagu</th><th>Kemiripan</th></tr>
+<tr><td>Kamu dan Teman 1</td><td>2</td><td>8</td><td>25%</td></tr>
+<tr><td>Kamu dan Teman 2</td><td>4</td><td>6</td><td>66,7%</td></tr>
+</table></div>
+<p>Jadi, <strong>Teman 2 adalah yang paling mirip denganmu</strong>. Empat dari lima lagumu juga ada di playlistnya, sehingga playlist kalian hampir sepenuhnya tumpang tindih.</p>
+<p>Teman 2 unggul bukan hanya karena lagu yang sama lebih banyak, tetapi juga karena jumlah seluruh lagunya lebih sedikit (6 dibanding 8). Karena itulah rumus Jaccard membagi dengan gabungan yang dinilai adalah <em>porsi</em> kesamaan, bukan sekadar jumlahnya.</p>
+
+<h2>Dari Kemiripan ke Rekomendasi</h2>
+<p>Tahu siapa yang paling mirip denganmu memang menarik. Manfaat yang lebih nyata muncul ketika angka itu dipakai untuk menjawab pertanyaan lain: lagu apa yang sebaiknya kamu dengarkan berikutnya?</p>
+<p>Jawabannya ada pada operasi <strong>selisih</strong>. Lagu milik temanmu yang belum ada di playlistmu adalah calon rekomendasi paling masuk akal, karena lagu itu masih baru bagimu. Dari Teman 2 (kemiripan 66,7%): <strong>C − A = {i}</strong>. Dari Teman 1 (kemiripan 25%): <strong>B − A = {f, g, h}</strong>.</p>
+<p>Teman 2 hanya menyumbang satu lagu, sedangkan Teman 1 menyumbang tiga. Ini bukan kebetulan. Pada playlist dengan jumlah lagu yang sama, makin mirip selera dua orang, makin sedikit lagu baru yang bisa mereka tawarkan satu sama lain, sebab sebagian besar playlist mereka sudah sama.</p>
+<p>Ingat, ini versi paling sederhana. Layanan musik dan film sungguhan memakai data jutaan pengguna dan metode yang jauh lebih rumit, tetapi prinsip dasarnya mirip: membandingkan kumpulan pilihan antarpengguna.</p>
+
+<h2>Uji Coba dengan Data Contoh: Simulasi Tiga Teman</h2>
+<p>Hitungan dengan kode huruf memang rapi. Namun, apakah metode ini juga bekerja pada selera yang sungguhan? Sebagai percobaan, bayangkan kamu membandingkan lima film atau drama favoritmu dengan tiga temanmu. Datanya hanya <strong>simulasi</strong> yang dibuat untuk keperluan artikel ini, bukan hasil survei terhadap orang tertentu.</p>
+<ul>
+<li><strong>Daftarmu (A):</strong> {Laskar Pelangi, Interstellar, Parasite, Your Name, Avengers: Endgame}</li>
+<li><strong>Teman 1 (B):</strong> {Laskar Pelangi, Parasite, Your Name, Spirited Away, Train to Busan}</li>
+<li><strong>Teman 2 (C):</strong> {Interstellar, Inception, The Dark Knight, Avengers: Endgame, Iron Man}</li>
+<li><strong>Teman 3 (D):</strong> {Squid Game, Crash Landing on You, Itaewon Class, Descendants of the Sun, Vincenzo}</li>
+</ul>
+<p>Untuk tiap pasangan, cari irisannya, hitung gabungan dengan rumus |A ∪ X| = 5 + 5 − |A ∩ X|, lalu bagi.</p>
+<div class="tw"><table>
+<tr><th>Pasangan</th><th>Film yang sama</th><th>Seluruh film</th><th>Kemiripan</th></tr>
+<tr><td>Kamu dan Teman 1</td><td>3 (Laskar Pelangi, Parasite, Your Name)</td><td>7</td><td>3/7 ≈ 42,9%</td></tr>
+<tr><td>Kamu dan Teman 2</td><td>2 (Interstellar, Avengers: Endgame)</td><td>8</td><td>2/8 = 25%</td></tr>
+<tr><td>Kamu dan Teman 3</td><td>0</td><td>10</td><td>0/10 = 0%</td></tr>
+</table></div>
+<p>Teman 1 paling mirip denganmu. Kalian sama-sama menyukai film dengan cerita kuat, dari drama Indonesia sampai film Korea dan animasi Jepang. Teman 2 ada di tengah, dengan titik temu pada fiksi ilmiah dan superhero. Teman 3 mendapat kemiripan 0% karena tidak ada satu pun judul yang sama, padahal ia juga menyukai tontonan yang bagus.</p>
+<p>Hasil terakhir ini memperlihatkan keterbatasan Jaccard: ia hanya membandingkan judul yang persis sama. Ia tidak tahu bahwa <em>Parasite</em> di daftarmu dan drama-drama Korea di daftar Teman 3 sama-sama berasal dari Korea Selatan. Nilai 0% hanya berarti tidak ada irisan, bukan berarti tidak ada kesamaan selera sama sekali.</p>
+<p>Simulasi ini sangat kecil, hanya tiga teman dengan lima film per orang, jadi tidak mewakili kelompok yang lebih besar. Tujuannya menunjukkan bahwa cara hitung yang sama bisa dipakai pada data yang lebih nyata.</p>
+
+<h2>Himpunan di Sekitar Kita</h2>
+<p>Cara berpikir yang baru kita pakai, yaitu membandingkan dua kumpulan lalu melihat apa yang sama dan apa yang berbeda, ternyata muncul di banyak tempat. Berikut tiga contohnya.</p>
+<h3>1. Filter pencarian di toko daring</h3>
+<p>Saat mencari ponsel di marketplace, kamu biasanya menyaring dengan beberapa syarat sekaligus. Tiap syarat membentuk satu himpunan produk: A = semua produk berkategori ponsel, B = produk dengan harga di bawah Rp3.000.000, dan C = produk dengan RAM minimal 8 GB. Produk yang muncul di layarmu adalah <strong>A ∩ B ∩ C</strong>, yaitu produk yang memenuhi semua syarat. Makin banyak filter dipasang, makin kecil irisannya.</p>
+<h3>2. Basis data dan SQL</h3>
+<p>SQL, bahasa untuk mengelola basis data, punya perintah yang langsung meniru operasi himpunan:</p>
+<div class="tw"><table>
+<tr><th>Operasi himpunan</th><th>Perintah SQL</th></tr>
+<tr><td>Gabungan (∪)</td><td><code>UNION</code></td></tr>
+<tr><td>Irisan (∩)</td><td><code>INTERSECT</code></td></tr>
+<tr><td>Selisih (−)</td><td><code>EXCEPT</code> (di sebagian sistem disebut <code>MINUS</code>)</td></tr>
+</table></div>
+<p>Menariknya, <code>UNION</code> secara bawaan membuang baris yang sama, persis seperti sifat himpunan bahwa anggota yang sama tidak dihitung dua kali.</p>
+<h3>3. Jadwal kuliah yang bentrok</h3>
+<p>Setiap mata kuliah punya himpunan jam kuliahnya. Misalnya Matematika Diskrit = {Senin 08.00-10.00, Rabu 10.00-12.00} dan Basis Data = {Rabu 10.00-12.00, Kamis 13.00-15.00}. Dua mata kuliah bentrok bila irisannya tidak kosong. Di sini irisannya {Rabu 10.00-12.00}, jadi keduanya tidak bisa diambil bersamaan. Pengecekan seperti ini berguna saat menyusun KRS.</p>
+<p>Dari playlist sampai basis data, polanya sama: <strong>kumpulkan objek yang dibandingkan, lalu tanyakan apa yang sama, apa yang berbeda, dan berapa jumlah seluruhnya.</strong> Inilah kekuatan himpunan: konsepnya sederhana, tetapi bisa dipakai untuk banyak persoalan.</p>
+
+<h2>Penutup</h2>
+<p>Di awal artikel kita bertanya apakah kemiripan selera bisa dihitung. Setelah melewati beberapa langkah, jawabannya bisa. Daftar favorit seseorang dapat dipandang sebagai <strong>himpunan</strong>. <strong>Irisan</strong> menunjukkan apa yang sama, <strong>gabungan</strong> menunjukkan jumlah seluruhnya, dan <strong>selisih</strong> menunjukkan apa yang masih baru. <strong>Indeks Jaccard</strong>, yaitu |A ∩ B| / |A ∪ B|, merangkum ketiganya menjadi satu angka yang mudah dibandingkan.</p>
+<p>Angka itu bukan penilaian mutlak. Seperti terlihat pada simulasi, Jaccard hanya membandingkan judul yang persis sama, sehingga tidak mengenali kesamaan yang lebih halus seperti genre atau negara asal. Meski begitu, ia titik awal yang baik, dan prinsipnya muncul di banyak tempat.</p>
+<p>Sekarang giliranmu. Tuliskan lima film atau lagu favoritmu, minta temanmu melakukan hal yang sama, lalu hitung kemiripan kalian. Siapa tahu, teman yang selama ini kamu kira berselera jauh ternyata punya banyak titik temu denganmu.</p>
+
+<h2>Daftar Pustaka</h2>
+<div class="refs">
+<p>Jaccard, P. (1901). Étude comparative de la distribution florale dans une portion des Alpes et du Jura. <em>Bulletin de la Société Vaudoise des Sciences Naturelles</em>, 37(142), 547-579.</p>
+<p>Leskovec, J., Rajaraman, A., &amp; Ullman, J. D. (2020). <em>Mining of Massive Datasets</em>. Cambridge University Press.</p>
+<p>Munir, R. (2016). <em>Matematika Diskrit</em>. Bandung: Informatika.</p>
+<p>Rosen, K. H. (2019). <em>Discrete Mathematics and Its Applications</em> (8th ed.). New York: McGraw-Hill.</p>
+</div>
+</article>
+<footer>
+<p><em>Artikel ini merupakan bagian dari proyek ECPAS Mata Kuliah Matematika Diskrit, Universitas Pembangunan Nasional "Veteran" Yogyakarta (<a href="https://upnyk.ac.id">upnyk.ac.id</a>).</em></p>
+</footer>
+</main>
+</body>
+</html>
